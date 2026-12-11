@@ -1,0 +1,43 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-release-loop",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "The one place where the pack `release loop` changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
+  "It has the form of open-field's profiles/op1f-1.7.3.json. tools/place_sum.py works out the place's sum from the owner's own firmware file; tools/table_build.py writes rloop_table.s from this file.",
+  "module_base and reserved_bytes are those of open-field's profile: the pack is linked for the room behind the loader."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x8f01a5e8",
+   "length": 8,
+   "sum": "0x8c8fb181",
+   "group": "release loop",
+   "name": "Inside the render of a voice of the synth's sampler (the method at +0x8 of its voices' table), once a block: where it works out whether the voice is to stay in its loop, it reads the byte the voice's release method sets when the key is let go (the voice's +0x15) and makes the answer 1 only while that byte is 0. The answer goes into a word of the render's frame right behind the place; the three registers used here are loaded again before they are read."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "rloop/rloop_table.s",
+   "part": "release loop",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x8f01a5e8",
+     "form": "jump",
+     "target": "rloop_stay",
+     "room": null,
+     "copies": 0,
+     "does": "A jump to ours, which works out the same answer, but also 1 after the key is let go when the owner has switched release loop on for the synth slot the voices were built for. It goes back to the instruction behind the place. No trampoline: ours does what the place did."
+    }
+   ]
+  }
+ ]
+}

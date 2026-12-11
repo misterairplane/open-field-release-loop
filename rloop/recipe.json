@@ -1,0 +1,44 @@
+{
+  "about": "release loop: the synth's sampler stays in its loop after the key is let go, for each sound the owner switches it on for (shift and a click of the grey knob on the sampler's page). It changes one place of the firmware (rloop/profile.json) and needs the base (level 7: the setting is kept with each synth sound under the key rloop).",
+  "name": "release loop",
+  "version": 1,
+  "interface": 1,
+  "build": "build_rloop",
+  "sources": [
+    "rloop/rloop.s",
+    "rloop/rloop.cpp",
+    "rloop/rloop_card.s",
+    "rloop/rloop_table.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 7,
+    "frame": "rloop_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "rloop_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "keeps",
+        "name": "rloop",
+        "changed": "rloop_changed",
+        "keys": [
+          {
+            "name": "rloop",
+            "files": [
+              "synth"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

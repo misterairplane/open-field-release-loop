@@ -1,0 +1,8 @@
+{
+ "about": "What of open-field release loop is built with, and nothing else of it: its tools, its linker scripts and the base's card header, at this commit of open-field's main. build.py takes them from a checkout's history. release loop changes one place of the firmware: its own profile, rloop/profile.json, names it.",
+ "repository": "https://github.com/LaP0573/open-field",
+ "commit": "236ad76f7af94bca30427faa0749b332fd6b90bd",
+ "headers": [
+  "module/build_r6e_card.h"
+ ]
+}
