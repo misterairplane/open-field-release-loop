@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 1,
+      "date": "2026-12-11",
+      "items": [
+        "Shift and a grey click on a sampler sound's T1 page keep its loop playing after you let go of the key.",
+        "A loop sign left of FADE, shown while shift is held: dim for stock, white when release loop is on."
+      ]
+    }
+  ]
+}
